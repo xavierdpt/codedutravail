@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Start the app in Docker as the current user (never root).
+#   ./start.bsh       production image: server + built client on http://localhost:3001
+#   ./start.bsh dev   dev mode with hot reload: http://localhost:5173 (API on 3001)
+# Run ./rebuild.bsh first.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+IMAGE="${IMAGE:-codedutravail}"
+DEV_IMAGE="${DEV_IMAGE:-$IMAGE-dev}"
+PORT="${PORT:-3001}"
+USER_ARGS=(--user "$(id -u):$(id -g)")
+TTY_ARGS=(); [ -t 0 ] && TTY_ARGS=(-it)
+
+case "${1:-prod}" in
+  prod)
+    exec docker run --rm --init "${TTY_ARGS[@]}" "${USER_ARGS[@]}" \
+      -p "$PORT":3001 "$IMAGE"
+    ;;
+  dev)
+    exec docker run --rm --init "${TTY_ARGS[@]}" "${USER_ARGS[@]}" \
+      -v "$PWD":/app -w /app -p 5173:5173 -p 3001:3001 "$DEV_IMAGE"
+    ;;
+  *)
+    echo "Usage: $0 [prod|dev]" >&2
+    exit 1
+    ;;
+esac
