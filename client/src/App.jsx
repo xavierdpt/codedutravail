@@ -62,6 +62,15 @@ export default function App() {
       </header>
 
       <main className="site-main">
+        <aside className="ai-notice" role="note" aria-label="Avertissement">
+          <span className="ai-notice-badge">IA</span>
+          <p>
+            <strong>Contenu généré par intelligence artificielle, sans relecture juridique.</strong> Les synthèses, les
+            calculateurs et la reproduction des textes cités ont été produits par une IA et n'ont été validés par aucun
+            juriste. Ils peuvent contenir des erreurs, des omissions ou des interprétations inexactes. Vérifiez toujours
+            les textes officiels (Légifrance, convention collective Syntec) avant de vous y fier.
+          </p>
+        </aside>
         {error && <p className="error">{error}</p>}
         {!error && !modules && <p className="loading">Chargement…</p>}
         {modules && moduleId && <ModuleView key={moduleId} id={moduleId} />}
@@ -91,8 +100,8 @@ export default function App() {
       <footer className="site-footer">
         <p>
           Informations générales tirées du Code du travail et de la convention collective Syntec (IDCC 1486). Votre
-          contrat ou un accord d'entreprise peut prévoir des règles différentes, souvent plus favorables. Ce site ne
-          remplace pas un conseil juridique.
+          contrat ou un accord d'entreprise peut prévoir des règles différentes, souvent plus favorables. Contenu
+          généré par IA, non vérifié : ce site ne remplace pas un conseil juridique.
         </p>
       </footer>
     </>

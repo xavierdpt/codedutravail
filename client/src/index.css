@@ -236,6 +236,37 @@ a:hover {
   font-size: 0.85rem;
 }
 
+/* ---------- Avertissement IA ---------- */
+.ai-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin-bottom: 2rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--warn-soft);
+  border: 1px solid color-mix(in srgb, var(--warn-text) 22%, transparent);
+  border-left: 4px solid var(--warn-text);
+  border-radius: var(--radius);
+  color: var(--warn-text);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.ai-notice p {
+  margin: 0;
+}
+
+.ai-notice-badge {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
 /* ---------- Accueil ---------- */
 .hero {
   padding: 1rem 0 2.5rem;
