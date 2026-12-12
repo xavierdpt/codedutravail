@@ -3,6 +3,7 @@ import HeuresSupCalculator from './calculators/HeuresSupCalculator.jsx';
 import RttCalculator from './calculators/RttCalculator.jsx';
 import CongesCalculator from './calculators/CongesCalculator.jsx';
 import ArretMaladieCalculator from './calculators/ArretMaladieCalculator.jsx';
+import { moduleUrl } from './api.js';
 
 const calculators = {
   'heures-supplementaires': HeuresSupCalculator,
@@ -81,7 +82,7 @@ export default function ModuleView({ id }) {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch(`/api/modules/${encodeURIComponent(id)}`)
+    fetch(moduleUrl(id))
       .then((res) => {
         if (!res.ok) throw new Error(res.status === 404 ? 'Module introuvable.' : res.statusText);
         return res.json();

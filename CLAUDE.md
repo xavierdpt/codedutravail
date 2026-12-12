@@ -57,8 +57,15 @@ Inside the containers, the root npm scripts do the following:
 - `npm run dev` runs `concurrently`: the server with `node --watch`, and Vite.
 - `npm run build` builds the client into `client/dist`.
 - `npm start` runs the server in production.
+- `npm run build:pages` builds the static GitHub Pages site into `client/dist` (see GitHub Pages below).
 
 No tests exist yet.
+
+## GitHub Pages
+
+The site is published at https://xavierdpt.github.io/codedutravail/ by `.github/workflows/pages.yml` on every push to `master`. That workflow runs Node directly on the GitHub runner, not in Docker.
+
+The Pages build has no server: `vite build --mode pages` sets `base` to `/codedutravail/`, and a Vite plugin in `vite.config.js` imports `server/src/modules/index.js` and writes `api/modules.json` and `api/modules/<id>.json` into `client/dist`. The client gets its URLs from `src/api.js`, which picks the static files in `pages` mode and the Express API otherwise. Navigation is by hash, so no 404 fallback is needed.
 
 ## Architecture
 

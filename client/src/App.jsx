@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import ModuleView from './ModuleView.jsx';
+import { modulesUrl } from './api.js';
 
 // Navigation simple par hash (#/module-id), sans dépendance de routage.
 function currentModuleId() {
@@ -12,7 +13,7 @@ export default function App() {
   const [moduleId, setModuleId] = useState(currentModuleId);
 
   useEffect(() => {
-    fetch('/api/modules')
+    fetch(modulesUrl)
       .then((res) => {
         if (!res.ok) throw new Error(res.statusText);
         return res.json();
