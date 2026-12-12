@@ -236,6 +236,37 @@ export default {
       refs: ['L3171-4', 'syntec-c7'],
     },
   ],
+  situations: [
+    {
+      id: 'semaine-chargee',
+      component: 'semaine-type',
+      title: 'Une semaine chargée : quelles limites sont dépassées ?',
+      summary:
+        "Un salarié à temps plein, décompté en heures, enchaîne des journées longues pour boucler un projet. Saisissez ses horaires de la semaine : la situation vérifie les durées maximales, les pauses et les repos, et compte les heures au-delà de 35 heures.",
+      points: [
+        {
+          text: "Durée quotidienne : 10 heures de travail effectif au plus, sauf dérogation, urgence ou accord qui la porte à 12 heures.",
+          refs: ['L3121-18', 'L3121-19'],
+        },
+        {
+          text: "Pause : dès que le travail quotidien atteint 6 heures, au moins 20 minutes consécutives. La convention Syntec ne prévoit rien de différent.",
+          refs: ['L3121-16'],
+        },
+        {
+          text: "Repos quotidien : au moins 11 heures consécutives entre deux journées. Repos hebdomadaire : 24 heures consécutives, auxquelles s'ajoutent les 11 heures de repos quotidien, soit 35 heures. Six jours de travail au plus par semaine. La convention Syntec rappelle ces règles.",
+          refs: ['L3131-1', 'L3132-2', 'L3132-1', 'syntec-t6-6-3'],
+        },
+        {
+          text: "Durée hebdomadaire : 48 heures au plus sur une même semaine, et 44 heures en moyenne sur 12 semaines consécutives. Les heures au-delà de 35 heures sont des heures supplémentaires, la semaine allant du lundi 0 h au dimanche 24 h.",
+          refs: ['L3121-20', 'L3121-22', 'L3121-27', 'L3121-35'],
+        },
+        {
+          text: "Un salarié au forfait jours n'est soumis ni aux 10 heures par jour, ni aux 48 et 44 heures par semaine, ni aux 35 heures. Il garde les repos de 11 heures et de 35 heures. La convention Syntec lui fixe en plus une amplitude de 13 heures par jour au plus.",
+          refs: ['L3121-62', 'syntec-c2-a4-8-1'],
+        },
+      ],
+    },
+  ],
   articles: {
     'L3121-1':
       "La durée du travail effectif est le temps pendant lequel le salarié est à la disposition de l'employeur et se conforme à ses directives sans pouvoir vaquer librement à des occupations personnelles.",

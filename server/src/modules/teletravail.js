@@ -141,6 +141,62 @@ export default {
       refs: ['L1222-9', 'syntec-c10'],
     },
   ],
+  situations: [
+    {
+      id: 'demande',
+      component: 'teletravail-demande',
+      title: 'Un salarié demande à télétravailler',
+      summary:
+        "Un salarié demande à passer en télétravail. Selon qu'il existe un accord ou une charte, que son poste y est éligible, et sa situation personnelle, l'employeur doit ou non motiver un refus. Répondez aux questions pour voir ce que disent les textes.",
+      points: [
+        {
+          text: "Le télétravail est mis en place par accord collectif ou, à défaut, par une charte de l'employeur, après avis du CSE s'il existe. Sans accord ni charte, le salarié et l'employeur formalisent leur accord par tout moyen.",
+          refs: ['L1222-9'],
+        },
+        {
+          text: "Avec un accord ou une charte : l'employeur qui refuse le télétravail à un salarié dont le poste est éligible selon ce texte doit motiver sa réponse.",
+          refs: ['L1222-9'],
+        },
+        {
+          text: "Sans accord ni charte : l'employeur doit motiver un refus opposé à un travailleur handicapé ou à un salarié aidant d'un enfant, d'un parent ou d'un proche. Le Code ne prévoit pas d'obligation de motiver dans les autres cas.",
+          refs: ['L1222-9'],
+        },
+        {
+          text: "En cas de circonstances exceptionnelles, notamment une menace d'épidémie, ou de force majeure, le télétravail peut être un aménagement du poste rendu nécessaire pour la continuité de l'activité et la protection des salariés.",
+          refs: ['L1222-11'],
+        },
+        {
+          text: "Refuser un poste de télétravailleur n'est pas un motif de rupture du contrat. Le télétravailleur a les mêmes droits que le salarié qui travaille dans les locaux, et l'employeur lui donne priorité pour reprendre un poste sans télétravail.",
+          refs: ['L1222-9', 'L1222-10'],
+        },
+        {
+          text: "Les titres de la convention Syntec consultés pour ce site ne contiennent pas d'article sur le télétravail (le titre 8 n'a pas pu être consulté), et l'accord de 1999 ne le cite que comme exemple de risque organisationnel. Ce sont les règles du Code et celles de l'entreprise qui s'appliquent.",
+          refs: ['L1222-9', 'syntec-c10'],
+        },
+      ],
+    },
+    {
+      id: 'accident',
+      component: 'teletravail-accident',
+      title: 'Un accident pendant une journée de télétravail',
+      summary:
+        "Un salarié se blesse un jour de télétravail. Selon le lieu et le moment de l'accident, le Code le présume ou non accident du travail. Décrivez l'accident pour voir ce qu'il en est.",
+      points: [
+        {
+          text: "L'accident survenu sur le lieu où est exercé le télétravail, pendant l'exercice de l'activité professionnelle, est présumé être un accident du travail au sens du code de la sécurité sociale.",
+          refs: ['L1222-9'],
+        },
+        {
+          text: "Le Code du travail ne dit rien des accidents survenus ailleurs ou en dehors de l'activité professionnelle : la présomption ne joue pas, et c'est le code de la sécurité sociale, non reproduit ici, qui s'applique.",
+          refs: ['L1222-9'],
+        },
+        {
+          text: "Les plages horaires pendant lesquelles l'employeur peut habituellement contacter le salarié sont fixées par l'accord ou la charte.",
+          refs: ['L1222-9'],
+        },
+      ],
+    },
+  ],
   articles: {
     'L1222-9':
       "I.-Sans préjudice de l'application, s'il y a lieu, des dispositions du présent code protégeant les travailleurs à domicile, le télétravail désigne toute forme d'organisation du travail dans laquelle un travail qui aurait également pu être exécuté dans les locaux de l'employeur est effectué par un salarié hors de ces locaux de façon volontaire en utilisant les technologies de l'information et de la communication.\n\nEst qualifié de télétravailleur au sens de la présente section tout salarié de l'entreprise qui effectue, soit dès l'embauche, soit ultérieurement, du télétravail tel que défini au premier alinéa du présent I.\n\nLe télétravail est mis en place dans le cadre d'un accord collectif ou, à défaut, dans le cadre d'une charte élaborée par l'employeur après avis du comité social et économique, s'il existe.\n\nEn l'absence d'accord collectif ou de charte, lorsque le salarié et l'employeur conviennent de recourir au télétravail, ils formalisent leur accord par tout moyen. Lorsque la demande de recours au télétravail est formulée par un travailleur handicapé mentionné à l'article L. 5212-13 ou un salarié aidant d'un enfant, d'un parent ou d'un proche, l'employeur motive, le cas échéant, sa décision de refus.\n\nII.-L'accord collectif applicable ou, à défaut, la charte élaborée par l'employeur précise :\n1° Les conditions de passage en télétravail, en particulier en cas d'épisode de pollution mentionné à l'article L. 223-1 du code de l'environnement, et les conditions de retour à une exécution du contrat de travail sans télétravail ;\n2° Les modalités d'acceptation par le salarié des conditions de mise en œuvre du télétravail ;\n3° Les modalités de contrôle du temps de travail ou de régulation de la charge de travail ;\n4° La détermination des plages horaires durant lesquelles l'employeur peut habituellement contacter le salarié en télétravail ;\n5° Les modalités d'accès des travailleurs handicapés à une organisation en télétravail, en application des mesures prévues à l'article L. 5213-6 ;\n6° Les modalités d'accès des salariées enceintes à une organisation en télétravail ;\n7° Les modalités d'accès des salariés aidants d'un enfant, d'un parent ou d'un proche à une organisation en télétravail.\n\nIII.-Le télétravailleur a les mêmes droits que le salarié qui exécute son travail dans les locaux de l'entreprise.\n\nL'employeur qui refuse d'accorder le bénéfice du télétravail à un salarié qui occupe un poste éligible à un mode d'organisation en télétravail dans les conditions prévues par accord collectif ou, à défaut, par la charte, motive sa réponse.\n\nLe refus d'accepter un poste de télétravailleur n'est pas un motif de rupture du contrat de travail.\n\nL'accident survenu sur le lieu où est exercé le télétravail pendant l'exercice de l'activité professionnelle du télétravailleur est présumé être un accident de travail au sens de l'article L. 411-1 du code de la sécurité sociale.",

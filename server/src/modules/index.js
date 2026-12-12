@@ -18,6 +18,9 @@ function withSharedArticles(mod) {
     for (const point of section.points) refs.push(...point.refs);
   }
   for (const item of mod.faq ?? []) refs.push(...item.refs);
+  for (const situation of mod.situations ?? []) {
+    for (const point of situation.points) refs.push(...point.refs);
+  }
   const articles = { ...mod.articles };
   for (const ref of refs) {
     if (articles[ref]) continue;

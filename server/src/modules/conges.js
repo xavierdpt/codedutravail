@@ -197,7 +197,97 @@ export default {
       refs: ['R3141-4', 'L3141-13', 'syntec-t5-5-3'],
     },
   ],
+  situations: [
+    {
+      id: 'cdi-acquisition',
+      component: 'conges-acquisition',
+      title: 'Salarié en CDI : les congés acquis au fil des mois',
+      summary:
+        "Un salarié embauché en CDI, à temps plein, sans absence. Choisissez sa date d'embauche, puis faites avancer le temps pour voir ses congés s'acquérir mois après mois, période de référence par période de référence.",
+      points: [
+        {
+          text: "Le salarié acquiert 2,5 jours ouvrables par mois de travail effectif, dans la limite de 30 jours ouvrables. Un résultat non entier est arrondi au jour supérieur.",
+          refs: ['L3141-3', 'L3141-7'],
+        },
+        {
+          text: "La période d'acquisition va du 1er juin au 31 mai, dans le Code à défaut d'accord comme dans la convention Syntec. Un salarié embauché en cours de période acquiert des congés au prorata de son temps de présence.",
+          refs: ['R3141-4', 'syntec-t5-5-3', 'syntec-t5-5-1'],
+        },
+        {
+          kind: 'difference',
+          text: "Unité de décompte. Code : 2,5 jours ouvrables par mois, 30 par an. Convention Syntec : 25 jours ouvrés par an, au prorata pour une année incomplète, présentés comme l'équivalent de 30 jours ouvrables. La situation affiche les deux décomptes.",
+          refs: ['L3141-3', 'syntec-t5-5-1'],
+        },
+        {
+          text: "Les congés peuvent être pris dès l'embauche, sans attendre la fin de la période d'acquisition.",
+          refs: ['L3141-12', 'syntec-t5-5-1'],
+        },
+        {
+          kind: 'difference',
+          text: "Période de prise. Code : elle comprend toujours le 1er mai – 31 octobre, ses bornes sont fixées par accord ou par l'employeur. Convention Syntec : elle démarre le 1er mai, sauf autre date, et dure 13 mois au plus ; un report au-delà suppose une demande écrite de l'employeur. La situation affiche la date limite qui en résulte selon la convention.",
+          refs: ['L3141-13', 'L3141-15', 'syntec-t5-5-3'],
+        },
+        {
+          kind: 'difference',
+          text: "Congés d'ancienneté. Le Code permet à un accord de majorer les congés selon l'ancienneté sans en fixer. La convention Syntec accorde 1 jour ouvré après 5 ans, 2 après 10 ans, 3 après 15 ans et 4 après 20 ans, l'ancienneté s'appréciant au 1er mai.",
+          refs: ['L3141-10', 'syntec-t5-5-1'],
+        },
+        {
+          text: "Si le contrat est rompu, les jours acquis et non pris sont payés sous forme d'indemnité compensatrice, quelle que soit la cause de la rupture.",
+          refs: ['L3141-28'],
+        },
+      ],
+    },
+    {
+      id: 'essai-sans-solde',
+      component: 'conges-essai-sans-solde',
+      title: "Partir en congé pendant la période d'essai, sans assez de jours acquis",
+      summary:
+        "Un salarié embauché en CDI part en congé pendant sa période d'essai, pour plus de jours qu'il n'en a acquis. Une partie du congé est payée avec ses congés acquis, le reste ne l'est pas. Réglez les dates pour voir le partage et ses conséquences.",
+      points: [
+        {
+          text: "Durée de la période d'essai d'un CDI. Code : 2 mois au plus pour les ouvriers et employés, 3 mois pour les agents de maîtrise et techniciens, 4 mois pour les cadres. Convention Syntec : 2 mois pour les ETAM des coefficients 240 à 250, 3 mois pour les coefficients 275 à 500, 4 mois pour les ingénieurs et cadres. La période d'essai doit être prévue par écrit.",
+          refs: ['L1221-19', 'L1221-23', 'syntec-t3-3-4'],
+        },
+        {
+          text: "Renouvellement. Code : une fois, si un accord de branche étendu le prévoit, sans dépasser 4, 6 ou 8 mois au total. Convention Syntec : une fois, pour la même durée au plus, à titre exceptionnel, par accord écrit des deux parties.",
+          refs: ['L1221-21', 'syntec-t3-3-4'],
+        },
+        {
+          text: "Ni le Code ni la convention Syntec ne disent si une absence pendant la période d'essai la prolonge. La situation affiche la date de fin prévue au contrat, sans la décaler.",
+          refs: ['L1221-19', 'syntec-t3-3-4'],
+        },
+        {
+          text: "Le salarié peut poser des congés dès l'embauche, mais seulement les jours déjà acquis : 2,5 jours ouvrables par mois de travail selon le Code, 25 jours ouvrés par an au prorata selon la convention Syntec.",
+          refs: ['L3141-12', 'L3141-3', 'syntec-t5-5-1'],
+        },
+        {
+          kind: 'difference',
+          text: "Congé plus long que les jours acquis. Code : il ne prévoit pas de congé anticipé au-delà des jours acquis. Convention Syntec : un congé supérieur aux jours acquis peut être pris dans la limite des congés payés légaux, la partie en trop n'étant pas payée ; l'employeur ne peut pas imposer un congé non rémunéré.",
+          refs: ['L3141-12', 'syntec-t5-5-2'],
+        },
+        {
+          text: "La convention Syntec prévoit aussi un congé sans solde, que l'employeur peut accorder à la demande du salarié, avec une notification écrite préalable de ses modalités. Il suspend le contrat de travail ; à son terme, le salarié retrouve ses droits acquis.",
+          refs: ['syntec-t5-5-9'],
+        },
+        {
+          text: "Les jours non payés ne sont pas du travail effectif : ils ne figurent ni dans la liste du Code ni dans celle de la convention. Ils n'ouvrent donc pas de congés, et le salarié acquiert moins de jours sur la période de référence. Les jours de congés payés, eux, comptent comme du travail effectif.",
+          refs: ['L3141-5', 'syntec-t5-5-5'],
+        },
+        {
+          text: "Si la période d'essai est rompue, les congés acquis et non pris sont payés en indemnité compensatrice, quelle que soit la partie qui rompt.",
+          refs: ['L3141-28'],
+        },
+      ],
+    },
+  ],
   articles: {
+    'L1221-19':
+      "Le contrat de travail à durée indéterminée peut comporter une période d'essai dont la durée maximale est :\n1° Pour les ouvriers et les employés, de deux mois ;\n2° Pour les agents de maîtrise et les techniciens, de trois mois ;\n3° Pour les cadres, de quatre mois.",
+    'L1221-21':
+      "La période d'essai peut être renouvelée une fois si un accord de branche étendu le prévoit. Cet accord fixe les conditions et les durées de renouvellement.\n\nLa durée de la période d'essai, renouvellement compris, ne peut pas dépasser :\n1° Quatre mois pour les ouvriers et employés ;\n2° Six mois pour les agents de maîtrise et techniciens ;\n3° Huit mois pour les cadres.",
+    'L1221-23':
+      "La période d'essai et la possibilité de la renouveler ne se présument pas. Elles sont expressément stipulées dans la lettre d'engagement ou le contrat de travail.",
     'L3141-1': "Tout salarié a droit chaque année à un congé payé à la charge de l'employeur.",
     'L3141-3':
       "Le salarié a droit à un congé de deux jours et demi ouvrables par mois de travail effectif chez le même employeur.\n\nLa durée totale du congé exigible ne peut excéder trente jours ouvrables.",

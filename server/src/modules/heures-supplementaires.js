@@ -169,6 +169,43 @@ export default {
       refs: ['L3133-6', 'syntec-t6-6-3'],
     },
   ],
+  situations: [
+    {
+      id: 'contingent-annee',
+      component: 'hs-contingent',
+      title: 'Un salarié qui fait le même nombre d\'heures chaque semaine',
+      summary:
+        "Un salarié à temps plein, sans annualisation, fait chaque semaine le même horaire au-delà de 35 heures. Faites avancer les semaines pour voir les heures supplémentaires s'accumuler, le contingent annuel se remplir, puis la contrepartie en repos apparaître.",
+      points: [
+        {
+          text: "Les heures au-delà de 35 heures par semaine sont des heures supplémentaires. Elles se comptent par semaine, du lundi 0 h au dimanche 24 h, sauf accord contraire.",
+          refs: ['L3121-27', 'L3121-28', 'L3121-35'],
+        },
+        {
+          text: "Sans accord, les 8 premières heures supplémentaires de chaque semaine sont majorées de 25 %, les suivantes de 50 %. La convention Syntec renvoie aux majorations de la loi.",
+          refs: ['L3121-36', 'syntec-t6-6-2'],
+        },
+        {
+          kind: 'difference',
+          text: "Contingent annuel. Code : 220 heures par salarié à défaut d'accord. Convention Syntec : 130 heures pour les ETAM ; pour les ingénieurs et cadres, le contingent réglementaire, soit 220 heures.",
+          refs: ['D3121-24', 'syntec-t6-6-2'],
+        },
+        {
+          text: "Les heures au-delà du contingent ouvrent droit, en plus de la majoration, à une contrepartie obligatoire en repos : 50 % de ces heures dans une entreprise de 20 salariés au plus, 100 % au-delà de 20 salariés. Ce repos se prend par journée ou demi-journée et compte comme du travail effectif.",
+          refs: ['L3121-30', 'L3121-38', 'D3121-19'],
+        },
+        {
+          text: "Durées maximales : 48 heures sur une même semaine, et 44 heures en moyenne sur 12 semaines consécutives.",
+          refs: ['L3121-20', 'L3121-22'],
+        },
+        {
+          kind: 'contradiction',
+          text: "Contingent avec annualisation. L'accord Syntec de 1999 fixe 90 heures par an et par salarié, que peut majorer de 40 heures un accord d'entreprise ou, à défaut de délégué syndical, un avis conforme des représentants du personnel, sans distinguer ETAM et cadres. L'article 6.2 de la convention fixe 130 heures pour les ETAM et renvoie au contingent réglementaire pour les cadres. La situation, sans annualisation, ne retient que l'article 6.2.",
+          refs: ['syntec-c4-a2', 'syntec-t6-6-2'],
+        },
+      ],
+    },
+  ],
   articles: {
     'L3121-27':
       'La durée légale de travail effectif des salariés à temps complet est fixée à trente-cinq heures par semaine.',

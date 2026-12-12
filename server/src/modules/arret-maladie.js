@@ -153,6 +153,49 @@ export default {
       refs: ['L3141-5', 'L3141-5-1'],
     },
   ],
+  situations: [
+    {
+      id: 'premier-anniversaire',
+      component: 'arret-anciennete',
+      title: "Un arrêt maladie qui commence peu avant le premier anniversaire d'embauche",
+      summary:
+        "Un salarié tombe malade alors qu'il n'a pas encore un an d'ancienneté, et passe ce cap pendant son arrêt. Réglez les dates et suivez, jour par jour, ce que l'employeur doit verser selon le Code et selon la convention Syntec.",
+      points: [
+        {
+          text: "Code du travail : le complément de salaire de l'employeur suppose un an d'ancienneté, apprécié au premier jour de l'absence. Un salarié qui n'a pas un an ce jour-là n'a droit à rien pour tout l'arrêt, même s'il passe le cap pendant l'arrêt.",
+          refs: ['L1226-1', 'D1226-8'],
+        },
+        {
+          kind: 'difference',
+          text: "Ancienneté atteinte pendant l'arrêt. Code : l'ancienneté s'apprécie au premier jour de l'absence. Convention Syntec : si le salarié atteint l'ancienneté requise pendant sa maladie, il reçoit l'allocation de sa nouvelle ancienneté à partir de ce moment, pour chacun des jours de maladie restant à courir.",
+          refs: ['D1226-8', 'syntec-t9-9-2'],
+        },
+        {
+          kind: 'difference',
+          text: "Carence. Code : l'indemnisation ne commence qu'au-delà de 7 jours d'absence, sauf accident du travail ou maladie professionnelle. Convention Syntec : l'allocation est due dès le premier jour d'absence.",
+          refs: ['D1226-3', 'syntec-t9-9-2'],
+        },
+        {
+          kind: 'difference',
+          text: "Accident du travail ou maladie professionnelle. Code : un an d'ancienneté est exigé quelle que soit l'origine de l'arrêt. Convention Syntec : le droit est acquis dès le premier jour de présence dans l'entreprise.",
+          refs: ['L1226-1', 'syntec-t9-9-2'],
+        },
+        {
+          kind: 'difference',
+          text: "Montant et durée. Code : 90 % de la rémunération brute pendant 30 jours, puis deux tiers pendant 30 jours, chaque durée augmentant de 10 jours par tranche entière de 5 ans d'ancienneté au-delà de la première année, 90 jours au plus. Convention Syntec : ETAM de 1 à 5 ans, 30 jours à 100 % puis 60 jours à 80 % ; ETAM de plus de 5 ans, 60 jours à 100 % puis 30 jours à 80 % ; ingénieurs et cadres, 90 jours à 100 %.",
+          refs: ['D1226-1', 'D1226-2', 'syntec-t9-9-2'],
+        },
+        {
+          text: "La convention ne dit pas si, pour un salarié qui atteint son ancienneté pendant l'arrêt, les 30, 60 ou 90 jours se comptent depuis le début de l'arrêt ou depuis la date anniversaire. La situation les compte depuis le premier jour de l'arrêt.",
+          refs: ['syntec-t9-9-2'],
+        },
+        {
+          text: "Les montants affichés sont bruts, avant déduction des indemnités journalières de la Sécurité sociale et de la part de prévoyance financée par l'employeur. Selon la convention, le total ne peut pas dépasser le salaire net que le salarié aurait perçu en travaillant.",
+          refs: ['D1226-5', 'syntec-t9-9-2'],
+        },
+      ],
+    },
+  ],
   articles: {
     'L1226-1':
       "Tout salarié ayant une année d'ancienneté dans l'entreprise bénéficie, en cas d'absence au travail justifiée par l'incapacité résultant de maladie ou d'accident constaté par certificat médical et contre-visite s'il y a lieu, d'une indemnité complémentaire à l'allocation journalière prévue à l'article L. 321-1 du code de la sécurité sociale, à condition :\n1° D'avoir justifié dans les quarante-huit heures de cette incapacité, sauf si le salarié fait partie des personnes mentionnées à l'article L. 169-1 du même code ;\n2° D'être pris en charge par la sécurité sociale ;\n3° D'être soigné sur le territoire français ou dans l'un des autres Etats membres de la Communauté européenne ou dans l'un des autres Etats partie à l'accord sur l'Espace économique européen.\n\nCes dispositions ne s'appliquent pas aux salariés travaillant à domicile, aux salariés saisonniers, aux salariés intermittents et aux salariés temporaires.\n\nCes dispositions ne s'appliquent pas en cas de fraude avérée du salarié afin d'obtenir le versement des indemnités journalières mentionnées à l'article L. 321-1 dudit code ou au 2° de l'article L. 431-1 du même code dont l'employeur a été informé en application du VI de l'article L. 114-9 du même code.\n\nUn décret en Conseil d'Etat détermine les formes et conditions de la contre-visite mentionnée au premier alinéa du présent article.\n\nLe taux, les délais et les modalités de calcul de l'indemnité complémentaire sont déterminés par voie réglementaire.",

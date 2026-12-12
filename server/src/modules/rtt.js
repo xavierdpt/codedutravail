@@ -222,6 +222,64 @@ export default {
       refs: ['syntec-c2-a5'],
     },
   ],
+  situations: [
+    {
+      id: 'forfait-arrivee',
+      component: 'rtt-forfait-arrivee',
+      title: "Cadre au forfait jours qui arrive en cours d'année",
+      summary:
+        "Un cadre Syntec au forfait annuel de 218 jours est embauché en cours d'année. Faites glisser sa date d'arrivée pour voir combien de jours il doit travailler jusqu'au 31 décembre, et combien de jours de repos il lui reste.",
+      points: [
+        {
+          text: "Le forfait Syntec compte au plus 218 jours de travail par an, journée de solidarité incluse, pour un salarié présent toute l'année avec des droits à congés payés complets. L'année va du 1er janvier au 31 décembre.",
+          refs: ['syntec-c2-a4-3', 'syntec-c2-a4-3-1'],
+        },
+        {
+          text: "Année incomplète : nombre de jours à travailler = 218 × semaines travaillées / 47, 47 semaines étant 52 semaines moins 5 semaines de congés payés. L'entreprise fixe ensuite le nombre de jours de repos de la période.",
+          refs: ['syntec-c2-a4-3-1'],
+        },
+        {
+          text: "Le texte parle d'abord de la « durée en semaines restant à courir jusqu'à la fin de l'année », puis de « semaines travaillées » dans la formule. Il ne dit pas si les semaines de congé payé prises après l'arrivée sont à retirer. La situation calcule les deux lectures.",
+          refs: ['syntec-c2-a4-3-1'],
+        },
+        {
+          text: "Le nombre de jours de repos varie d'une année à l'autre, notamment selon les jours fériés. Le salarié les pose par journée entière, à son choix, en concertation avec sa hiérarchie.",
+          refs: ['syntec-c2-a4-6'],
+        },
+        {
+          text: "Le Code fixe la limite du forfait en jours à 218 jours par an, sans formule pour une année incomplète.",
+          refs: ['L3121-64'],
+        },
+      ],
+    },
+    {
+      id: 'forfait-rachat',
+      component: 'rtt-rachat',
+      title: 'Renoncer à des jours de repos en forfait jours',
+      summary:
+        "Un cadre au forfait jours accepte de travailler au-delà de 218 jours contre une majoration de salaire. Faites varier le nombre de jours travaillés pour comparer le minimum du Code et celui de la convention Syntec.",
+      points: [
+        {
+          text: "Le salarié qui le souhaite peut, en accord avec l'employeur et par écrit, renoncer à des jours de repos contre une majoration de salaire. Un avenant à la convention de forfait fixe le taux, valable pour l'année en cours et sans reconduction tacite.",
+          refs: ['L3121-59', 'syntec-c2-a4-6'],
+        },
+        {
+          kind: 'difference',
+          text: "Taux de majoration. Code : au moins 10 %. Convention Syntec : au moins 20 % jusqu'à 222 jours travaillés, et au moins 35 % au-delà.",
+          refs: ['L3121-59', 'syntec-c2-a4-6'],
+        },
+        {
+          kind: 'difference',
+          text: "Nombre maximal de jours. Code : 235 jours, mais seulement à défaut de précision dans l'accord collectif, qui peut fixer ce maximum. Convention Syntec : le rachat ne peut pas porter le nombre de jours travaillés au-delà de 230.",
+          refs: ['L3121-66', 'L3121-64', 'syntec-c2-a4-6'],
+        },
+        {
+          text: "Aucun des deux textes ne dit sur quelle base calculer le salaire d'une journée. La situation l'estime à salaire annuel / 218.",
+          refs: ['L3121-59', 'syntec-c2-a4-6'],
+        },
+      ],
+    },
+  ],
   articles: {
     'L3121-41':
       "Lorsqu'est mis en place un dispositif d'aménagement du temps de travail sur une période de référence supérieure à la semaine, les heures supplémentaires sont décomptées à l'issue de cette période de référence.\n\nCette période de référence ne peut dépasser trois ans en cas d'accord collectif et neuf semaines en cas de décision unilatérale de l'employeur.\n\nSi la période de référence est annuelle, constituent des heures supplémentaires les heures effectuées au delà de 1 607 heures.\n\nSi la période de référence est inférieure ou supérieure à un an, constituent des heures supplémentaires les heures effectuées au delà d'une durée hebdomadaire moyenne de trente-cinq heures calculée sur la période de référence.",
