@@ -1,0 +1,231 @@
+import { useEffect, useState } from 'react';
+import HeuresSupCalculator from './calculators/HeuresSupCalculator.jsx';
+import RttCalculator from './calculators/RttCalculator.jsx';
+import CongesCalculator from './calculators/CongesCalculator.jsx';
+import ArretMaladieCalculator from './calculators/ArretMaladieCalculator.jsx';
+
+const calculators = {
+  'heures-supplementaires': HeuresSupCalculator,
+  rtt: RttCalculator,
+  conges: CongesCalculator,
+  'arret-maladie': ArretMaladieCalculator,
+};
+
+// "L3121-27" -> "L. 3121-27", comme dans le texte du Code.
+export function formatRef(ref) {
+  return ref.replace(/^([A-Z])(\d)/, '$1. $2');
+}
+
+// Un article est soit un texte (article du Code, libellé déduit de sa référence),
+// soit { label, text } pour une autre source, par exemple une convention collective.
+function articleLabel(id, article) {
+  return typeof article === 'object' && article?.label ? article.label : formatRef(id);
+}
+
+function articleText(article) {
+  return typeof article === 'object' ? article.text : article;
+}
+
+// Libellé court pour les pastilles : « Syntec 1999, ch. 2 art. 3 » plutôt que le libellé complet.
+function shortLabel(label) {
+  return label.replace('Syntec, accord du 22 juin 1999', 'Syntec 1999').replace(/\s*\([^)]*\)$/, '');
+}
+
+function Ref({ id, label }) {
+  return (
+    <a href={`#art-${id}`} className="ref" title={label} onClick={(e) => openArticle(e, id)}>
+      {shortLabel(label)}
+    </a>
+  );
+}
+
+// Points signalés : les sources (Code, convention collective, accords) divergent ou se contredisent.
+const KINDS = {
+  difference: { badge: 'Différence', title: 'La convention collective prévoit une autre règle que le Code du travail.' },
+  contradiction: { badge: 'Contradiction', title: 'Deux textes applicables ne disent pas la même chose.' },
+};
+
+function KindBadge({ kind }) {
+  const k = KINDS[kind];
+  if (!k) return null;
+  return (
+    <span className={`badge badge-${kind}`} title={k.title}>
+      {k.badge}
+    </span>
+  );
+}
+
+// Ouvre et fait défiler jusqu'à l'article, sans changer le hash de navigation.
+function openArticle(event, id) {
+  event.preventDefault();
+  const el = document.getElementById(`art-${id}`);
+  if (!el) return;
+  el.open = true;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function scrollToPoint(event, anchor, block = 'center') {
+  event.preventDefault();
+  document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth', block });
+}
+
+// Titre court d'un point signalé : sa première phrase si elle est brève (« Jours fériés. »), sinon le début du texte.
+function headline(text) {
+  const first = text.match(/^[^.]{3,90}\./);
+  if (first) return first[0].slice(0, -1);
+  return text.length > 90 ? `${text.slice(0, 88).trimEnd()}…` : text;
+}
+
+export default function ModuleView({ id }) {
+  const [mod, setMod] = useState(null);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    fetch(`/api/modules/${encodeURIComponent(id)}`)
+      .then((res) => {
+        if (!res.ok) throw new Error(res.status === 404 ? 'Module introuvable.' : res.statusText);
+        return res.json();
+      })
+      .then(setMod)
+      .catch((err) => setError(err.message));
+  }, [id]);
+
+  if (error) return <p className="error">{error}</p>;
+  if (!mod) return <p className="loading">Chargement…</p>;
+
+  const Calculator = calculators[mod.calculator];
+  const labelOf = (ref) => articleLabel(ref, mod.articles[ref]);
+  const flagged = mod.sections.flatMap((section, si) =>
+    section.points
+      .map((point, pi) => ({ point, section, anchor: `point-${si}-${pi}` }))
+      .filter(({ point }) => KINDS[point.kind])
+  );
+  const count = (kind) => flagged.filter(({ point }) => point.kind === kind).length;
+
+  const toc = [
+    ...(flagged.length ? [{ id: 'flagged', title: 'Différences et contradictions' }] : []),
+    ...mod.sections.map((section, si) => ({ id: `sec-${si}`, title: section.title })),
+    ...(Calculator ? [{ id: 'calculator', title: 'Calculateur' }] : []),
+    { id: 'textes', title: 'Textes de référence' },
+  ];
+
+  return (
+    <div className="module-layout">
+      <nav className="toc" aria-label="Sommaire du module">
+        <p className="toc-title">Sommaire</p>
+        <ol>
+          {toc.map((t) => (
+            <li key={t.id}>
+              <a href={`#${t.id}`} onClick={(e) => scrollToPoint(e, t.id, 'start')}>
+                {t.title}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <article className="module">
+        <header className="module-header">
+          <h1>{mod.title}</h1>
+          <p className="lead">{mod.summary}</p>
+        </header>
+
+        {flagged.length > 0 && (
+          <aside className="flagged" id="flagged">
+            <h2>
+              Différences et contradictions
+              <span className="flagged-counts">
+                {count('difference') > 0 && <KindBadge kind="difference" />} {count('difference') || ''}
+                {count('contradiction') > 0 && (
+                  <>
+                    {' '}
+                    <KindBadge kind="contradiction" /> {count('contradiction')}
+                  </>
+                )}
+              </span>
+            </h2>
+            <p className="flagged-intro">
+              Points où la convention collective ne suit pas le Code du travail, ou où deux textes se contredisent.
+            </p>
+            <ul>
+              {flagged.map(({ point, section, anchor }, i) => (
+                <li key={anchor}>
+                  {(i === 0 || flagged[i - 1].section !== section) && (
+                    <span className="flagged-section">{section.title}</span>
+                  )}
+                  <KindBadge kind={point.kind} />
+                  <a href={`#${anchor}`} onClick={(e) => scrollToPoint(e, anchor)}>
+                    {headline(point.text)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
+
+        {mod.sections.map((section, si) => (
+          <section key={section.title} id={`sec-${si}`} className="module-section">
+            <h2>{section.title}</h2>
+            {section.facts && (
+              <div className="facts">
+                {section.facts.map((f) => (
+                  <div key={f.label} className="fact">
+                    <strong>{f.value}</strong>
+                    <span>{f.label}</span>
+                    <Ref id={f.ref} label={labelOf(f.ref)} />
+                  </div>
+                ))}
+              </div>
+            )}
+            <ul className="points">
+              {section.points.map((p, pi) => (
+                <li key={p.text} id={`point-${si}-${pi}`} className={p.kind ? `point point-${p.kind}` : 'point'}>
+                  {p.kind && <KindBadge kind={p.kind} />}
+                  <p>{p.text}</p>
+                  <div className="refs">
+                    {p.refs.map((r) => (
+                      <Ref key={r} id={r} label={labelOf(r)} />
+                    ))}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+
+        {Calculator && (
+          <section className="module-section calculator" id="calculator">
+            <h2>Calculateur</h2>
+            <Calculator />
+          </section>
+        )}
+
+        <section className="module-section" id="textes">
+          <h2>Textes de référence</h2>
+          {[
+            { title: 'Code du travail', entries: Object.entries(mod.articles).filter(([, a]) => typeof a !== 'object') },
+            { title: 'Convention collective Syntec', entries: Object.entries(mod.articles).filter(([, a]) => typeof a === 'object') },
+          ]
+            .filter((group) => group.entries.length > 0)
+            .map((group) => (
+              <div key={group.title} className="articles-group">
+                <h3>{group.title}</h3>
+                <div className="articles">
+                  {group.entries.map(([ref, article]) => (
+                    <details key={ref} id={`art-${ref}`} className="article">
+                      <summary>{typeof article === 'object' ? labelOf(ref) : `Article ${labelOf(ref)}`}</summary>
+                      <div className="article-body">
+                        {articleText(article)
+                          .split('\n')
+                          .map((line, i) => (line ? <p key={i}>{line}</p> : null))}
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              </div>
+            ))}
+        </section>
+      </article>
+    </div>
+  );
+}

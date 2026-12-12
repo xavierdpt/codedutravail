@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Stop the app started with ./start.bsh (production or dev).
+# Stops every running container made from the app's images (prod and dev).
+set -euo pipefail
+cd "$(dirname "$0")"
+
+IMAGE="${IMAGE:-codedutravail}"
+DEV_IMAGE="${DEV_IMAGE:-$IMAGE-dev}"
+
+ids=$(docker ps -q --filter "ancestor=$IMAGE" --filter "ancestor=$DEV_IMAGE" | sort -u)
+
+if [ -z "$ids" ]; then
+  echo "==> No running server ($IMAGE or $DEV_IMAGE)."
+  exit 0
+fi
+
+echo "==> Stopping:"
+docker ps --filter "ancestor=$IMAGE" --filter "ancestor=$DEV_IMAGE" \
+  --format '    {{.ID}}  {{.Image}}  {{.Ports}}'
+# start.bsh runs containers with --rm, so stopping them also removes them.
+docker stop $ids >/dev/null
+echo "==> Stopped."

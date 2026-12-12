@@ -1,21 +1,99 @@
 import { useEffect, useState } from 'react';
+import ModuleView from './ModuleView.jsx';
+
+// Navigation simple par hash (#/module-id), sans dépendance de routage.
+function currentModuleId() {
+  return window.location.hash.replace(/^#\/?/, '') || null;
+}
 
 export default function App() {
-  const [status, setStatus] = useState('…');
+  const [modules, setModules] = useState(null);
+  const [error, setError] = useState(null);
+  const [moduleId, setModuleId] = useState(currentModuleId);
 
   useEffect(() => {
-    fetch('/api/health')
-      .then((res) => res.json())
-      .then((data) => setStatus(data.status))
-      .catch(() => setStatus('unreachable'));
+    fetch('/api/modules')
+      .then((res) => {
+        if (!res.ok) throw new Error(res.statusText);
+        return res.json();
+      })
+      .then(setModules)
+      .catch(() => setError('Impossible de charger les modules.'));
+  }, []);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setModuleId(currentModuleId());
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
   return (
-    <main className="app">
-      <h1>Code du travail</h1>
-      <p>
-        Server status: <strong>{status}</strong>
-      </p>
-    </main>
+    <>
+      <header className="site-header">
+        <div className="site-header-inner">
+          <a href="#/" className="brand">
+            <span className="brand-mark" aria-hidden="true">
+              §
+            </span>
+            <span className="brand-text">
+              <span className="brand-name">Code du travail</span>
+              <span className="brand-sub">Durée du travail, repos et congés</span>
+            </span>
+          </a>
+          {modules && (
+            <nav className="module-nav" aria-label="Modules">
+              {modules.map((m) => (
+                <a
+                  key={m.id}
+                  href={`#/${m.id}`}
+                  className={m.id === moduleId ? 'active' : undefined}
+                  aria-current={m.id === moduleId ? 'page' : undefined}
+                >
+                  {m.title}
+                </a>
+              ))}
+            </nav>
+          )}
+        </div>
+      </header>
+
+      <main className="site-main">
+        {error && <p className="error">{error}</p>}
+        {!error && !modules && <p className="loading">Chargement…</p>}
+        {modules && moduleId && <ModuleView key={moduleId} id={moduleId} />}
+        {modules && !moduleId && (
+          <div className="home">
+            <section className="hero">
+              <h1>Durée du travail, repos et congés</h1>
+              <p className="lead">
+                Les règles essentielles du Code du travail et de la convention collective Syntec, avec les textes
+                sources, des calculateurs, et les différences entre les textes mises en évidence.
+              </p>
+            </section>
+            <div className="cards">
+              {modules.map((m, i) => (
+                <a key={m.id} href={`#/${m.id}`} className="card">
+                  <span className="card-index">{String(i + 1).padStart(2, '0')}</span>
+                  <h2>{m.title}</h2>
+                  <p>{m.summary}</p>
+                  <span className="card-cta">Ouvrir le module →</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </main>
+
+      <footer className="site-footer">
+        <p>
+          Informations générales tirées du Code du travail et de la convention collective Syntec (IDCC 1486). Votre
+          contrat ou un accord d'entreprise peut prévoir des règles différentes, souvent plus favorables. Ce site ne
+          remplace pas un conseil juridique.
+        </p>
+      </footer>
+    </>
   );
 }

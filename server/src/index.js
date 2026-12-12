@@ -1,5 +1,6 @@
 import express from 'express';
 import path from 'node:path';
+import { modules, findModule } from './modules/index.js';
 
 const PORT = process.env.PORT || 3001;
 
@@ -8,6 +9,16 @@ app.use(express.json());
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
+});
+
+app.get('/api/modules', (req, res) => {
+  res.json(modules.map(({ id, title, summary }) => ({ id, title, summary })));
+});
+
+app.get('/api/modules/:id', (req, res) => {
+  const mod = findModule(req.params.id);
+  if (!mod) return res.status(404).json({ error: 'Module introuvable' });
+  res.json(mod);
 });
 
 // In production, serve the built React app.
