@@ -7,9 +7,8 @@ PRÉAMBULE
 
 Le contenu distribué sous la présente licence, en anglais « AI slop »,
 a été produit en tout ou partie par un système d'intelligence
-artificielle. Ses synthèses, ses calculateurs, son code source et la
-reproduction des textes qu'il cite n'ont été relus ni validés par aucun
-juriste.
+artificielle, sans que sa justesse ait été vérifiée par une personne
+compétente.
 
 La présente licence a deux objets :
 
@@ -19,10 +18,10 @@ La présente licence a deux objets :
   - garantir que cette liberté ne se transmette jamais sans
     l'avertissement qui l'accompagne : le Logiciel peut être faux.
 
-L'attention du Licencié est attirée sur le fait que le Logiciel traite
-de droit du travail, matière dans laquelle une erreur peut avoir des
-conséquences réelles sur des salaires, des congés ou des contrats. Il
-appartient au Licencié de vérifier les textes officiels avant toute
+L'attention du Licencié est attirée sur le fait qu'un contenu généré
+par une intelligence artificielle peut sembler plausible tout en étant
+erroné. Il appartient au Licencié d'en vérifier l'exactitude, au
+regard de sources fiables, avant toute utilisation dont dépend une
 décision.
 
 
@@ -33,25 +32,23 @@ par une majuscule, ont la signification suivante :
 
 Licence : le présent document.
 
-Logiciel : le code source, les contenus rédactionnels, les calculateurs
-et les données diffusés par le Concédant sous la Licence, dans
-l'ensemble de leurs versions.
+Logiciel : l'ensemble des éléments diffusés par le Concédant sous la
+Licence, quelle qu'en soit la nature (code source ou objet, textes,
+données, documentation, images ou autres contenus), dans l'ensemble de
+leurs versions.
 
 Logiciel Modifié : tout logiciel ou contenu obtenu en modifiant,
 traduisant ou adaptant tout ou partie du Logiciel.
 
-Textes Officiels : les textes législatifs et réglementaires, notamment
-le Code du travail, ainsi que les conventions et accords collectifs,
-notamment la convention collective Syntec (IDCC 1486), reproduits ou
-cités par le Logiciel.
+Contenus de Tiers : les éléments reproduits, cités ou intégrés dans le
+Logiciel dont le Concédant n'est pas l'auteur.
 
 Avertissement IA : la mention, présente dans le Logiciel, indiquant que
 son contenu a été généré par une intelligence artificielle sans
-relecture juridique, ou toute mention d'effet équivalent.
+vérification par une personne compétente, ou toute mention d'effet
+équivalent.
 
-Concédant : la personne qui distribue le Logiciel sous la Licence,
-soit, pour la version originale, le titulaire du dépôt
-github.com/xavierdpt/codedutravail.
+Concédant : la personne qui distribue le Logiciel sous la Licence.
 
 Licencié : toute personne qui utilise, reproduit, modifie ou distribue
 le Logiciel.
@@ -83,11 +80,11 @@ compris commercial :
   - de l'étudier et de le modifier ;
   - de distribuer le Logiciel et tout Logiciel Modifié.
 
-4.2 Les Textes Officiels ne sont pas couverts par la Licence. Ils
+4.2 Les Contenus de Tiers ne sont pas couverts par la Licence. Ils
 restent soumis à leur propre régime juridique. Leur reproduction dans
-le Logiciel ayant été réalisée par une intelligence artificielle, elle
-peut comporter des erreurs : seules les versions publiées par leurs
-sources officielles, notamment sur Légifrance, font foi.
+le Logiciel ayant pu être réalisée par une intelligence artificielle,
+elle peut comporter des erreurs : seules les versions publiées par
+leurs auteurs ou leurs sources d'origine font foi.
 
 4.3 Le Concédant ne garantit pas que le Logiciel, ou certaines de ses
 parties générées automatiquement, fassent l'objet d'un droit d'auteur.
@@ -101,8 +98,8 @@ ARTICLE 5 - CONDITIONS DE DISTRIBUTION
   a) joindre un exemplaire de la Licence ;
 
   b) conserver l'Avertissement IA, de façon visible, dans toute version
-     destinée à être consultée par des tiers, notamment toute version
-     publiée en ligne ;
+     destinée à être consultée ou utilisée par des tiers, notamment
+     toute version publiée en ligne ;
 
   c) indiquer, pour un Logiciel Modifié, que des modifications ont été
      apportées et à quelle date.
@@ -111,34 +108,34 @@ ARTICLE 5 - CONDITIONS DE DISTRIBUTION
 Licencié ne peut imposer aucune condition supplémentaire restreignant
 les droits concédés par la Licence.
 
-5.3 Le Licencié qui fait relire et valider le Logiciel Modifié par un
-professionnel du droit peut adapter l'Avertissement IA pour en faire
-état, à condition d'indiquer la date, l'étendue et l'auteur de cette
-relecture. Il ne peut en aucun cas le supprimer pour les parties non
-relues.
+5.3 Le Licencié qui fait vérifier tout ou partie du Logiciel Modifié
+par une personne compétente dans le domaine concerné peut adapter
+l'Avertissement IA pour en faire état, à condition d'indiquer la date,
+l'étendue et l'auteur de cette vérification. Il ne peut en aucun cas
+le supprimer pour les parties non vérifiées.
 
 5.4 Le Licencié ne peut présenter le Logiciel, ni un Logiciel Modifié,
-comme rédigé, relu ou approuvé par un juriste, une administration, une
-organisation syndicale ou patronale, ou les auteurs des Textes
-Officiels, sauf si cela est exact.
+comme rédigé, vérifié ou approuvé par une personne, un professionnel,
+une organisation ou une autorité, ni par les auteurs des Contenus de
+Tiers, sauf si cela est exact.
 
 
 ARTICLE 6 - ABSENCE DE GARANTIE
 
 6.1 Le Logiciel est fourni « en l'état », sans garantie d'aucune sorte,
 expresse ou implicite, notamment quant à son exactitude, son
-exhaustivité, sa mise à jour, sa conformité au droit en vigueur ou son
-adéquation à un usage particulier.
+exhaustivité, sa mise à jour, son bon fonctionnement, sa sécurité, sa
+conformité aux règles en vigueur ou son adéquation à un usage
+particulier.
 
 6.2 Le Licencié reconnaît que le Logiciel a été produit par une
-intelligence artificielle, qu'il peut contenir des erreurs, des
-omissions ou des interprétations inexactes, et que les règles qu'il
-présente peuvent être écartées par un contrat de travail, un accord
-d'entreprise ou une évolution des textes.
+intelligence artificielle et qu'il peut contenir des erreurs, des
+omissions, des défauts ou des affirmations inexactes, y compris
+lorsqu'il paraît cohérent.
 
-6.3 Le Logiciel ne constitue pas un conseil juridique et ne remplace
-pas la consultation d'un avocat, d'un juriste, d'un représentant du
-personnel ou de l'inspection du travail.
+6.3 Le Logiciel ne constitue pas un conseil professionnel, notamment
+juridique, médical ou financier, et ne remplace pas la consultation
+d'une personne compétente.
 
 
 ARTICLE 7 - RESPONSABILITÉ
@@ -146,8 +143,8 @@ ARTICLE 7 - RESPONSABILITÉ
 Dans toute la mesure permise par la loi, le Concédant ne pourra être
 tenu responsable d'aucun dommage, direct ou indirect, résultant de
 l'utilisation du Logiciel ou de l'impossibilité de l'utiliser,
-notamment d'une décision prise sur la foi de son contenu ou du résultat
-de ses calculateurs.
+notamment d'une décision prise sur la foi de son contenu ou des
+résultats qu'il produit.
 
 
 ARTICLE 8 - RÉSILIATION
@@ -160,9 +157,9 @@ leurs.
 
 ARTICLE 9 - NOUVELLES VERSIONS
 
-Le Concédant peut publier de nouvelles versions de la Licence. Le
-Logiciel distribué sous une version donnée de la Licence peut l'être
-sous toute version ultérieure, au choix du Licencié.
+De nouvelles versions de la Licence peuvent être publiées. Le Logiciel
+distribué sous une version donnée de la Licence peut l'être sous toute
+version ultérieure, au choix du Licencié.
 
 
 ARTICLE 10 - LOI APPLICABLE ET LANGUE
