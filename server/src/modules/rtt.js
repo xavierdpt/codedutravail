@@ -170,6 +170,58 @@ export default {
       ],
     },
   ],
+  faq: [
+    {
+      question: "Combien de jours de RTT vais-je avoir cette année ?",
+      answer:
+        "Le Code du travail ne fixe aucun nombre de jours de RTT : ils viennent d'un accord qui répartit le temps de travail sur plus d'une semaine. Dans la branche Syntec, cela dépend de votre modalité.\nForfait jours : vous travaillez au plus 218 jours par an, journée de solidarité incluse. Le nombre de jours de repos varie donc d'une année à l'autre, selon notamment les jours fériés qui tombent en semaine.\nRéalisation de missions : au plus 219 jours travaillés par an, sans compter les jours d'ancienneté conventionnels.\nModalité standard : 35 heures en moyenne, et au plus 1 610 heures par an.\nUn accord d'entreprise peut prévoir mieux. Le calculateur de la fiche fait le compte pour une année donnée.",
+      refs: ['L3121-44', 'syntec-c2-a4-3', 'syntec-c2-a4-6', 'syntec-c2-a3', 'syntec-c2-a2'],
+    },
+    {
+      question: 'Qui choisit les dates de mes jours de RTT ?',
+      answer:
+        "Le Code laisse la question à l'accord collectif. Dans la branche Syntec :\nForfait jours : vous posez vos jours de repos par journée entière, à votre choix, en concertation avec votre hiérarchie et dans le respect du bon fonctionnement du service.\nCompte de temps disponible (CTD) : un tiers des jours est pris à votre initiative. Les autres le sont à l'initiative de l'employeur, par exemple pendant un intercontrat, si vous n'êtes pas présent dans l'entreprise, ou pour récupérer une période de suractivité.",
+      refs: ['L3121-44', 'syntec-c2-a4-6', 'syntec-c5'],
+    },
+    {
+      question: 'Mes jours de RTT non pris sont-ils perdus ?',
+      answer:
+        "Le Code du travail ne fixe pas de règle : c'est l'accord qui organise la prise des jours. Pour le compte de temps disponible Syntec, les jours doivent être pris pendant la période de référence de 12 mois ou au plus tard 3 mois après, et cette prise est obligatoire. Si le compte dépasse 15 jours, l'entreprise veille à ce que 5 jours soient pris dans les 2 mois. Un solde positif peut alimenter un compte épargne-temps, s'il en existe un. Un solde négatif est remis à zéro.\nPour les jours de repos du forfait jours, l'accord Syntec ne prévoit pas de report : renseignez-vous sur l'accord de votre entreprise.",
+      refs: ['syntec-c5'],
+    },
+    {
+      kind: 'difference',
+      question: 'Puis-je me faire payer des jours de RTT au lieu de les prendre ?',
+      answer:
+        "En forfait jours, oui, si l'employeur est d'accord : vous renoncez à des jours de repos contre une majoration de salaire, fixée par un avenant écrit.\nCode du travail : majoration d'au moins 10 %, avenant valable pour l'année en cours et non reconduit tacitement, et 235 jours travaillés au plus si l'accord collectif ne dit rien.\nConvention Syntec : majoration d'au moins 20 % jusqu'à 222 jours travaillés et d'au moins 35 % au-delà, sans jamais dépasser 230 jours.",
+      refs: ['L3121-59', 'L3121-66', 'syntec-c2-a4-6'],
+    },
+    {
+      question: 'Les jours de RTT comptent-ils pour acquérir des congés payés ?',
+      answer:
+        "Oui. Les jours de repos accordés par un accord qui répartit le temps de travail sur plus d'une semaine comptent comme du travail effectif pour calculer les congés payés. La convention Syntec dit la même chose.",
+      refs: ['L3141-5', 'syntec-t5-5-5'],
+    },
+    {
+      question: "J'arrive en cours d'année : combien de jours dois-je travailler ?",
+      answer:
+        "Forfait jours Syntec : le nombre de jours est calculé au prorata, 218 × nombre de semaines travaillées / 47.\nRéalisation de missions : le plafond de 219 jours ne s'applique qu'après un an de présence dans l'entreprise.",
+      refs: ['syntec-c2-a4-3-1', 'syntec-c2-a6'],
+    },
+    {
+      kind: 'contradiction',
+      question: 'Pourquoi parle-t-on de 1 607 heures et de 1 610 heures ?',
+      answer:
+        "Le Code du travail compte comme supplémentaires les heures faites au-delà de 1 607 heures sur une année, quand le temps de travail est réparti sur l'année. L'accord Syntec fixe l'horaire annuel de la modalité standard à 1 610 heures au plus. Les heures entre 1 607 et 1 610 sont donc normales selon l'accord, et supplémentaires selon le Code. Aucun des deux textes ne règle cet écart.",
+      refs: ['L3121-41', 'syntec-c2-a2'],
+    },
+    {
+      question: 'Puis-je demander des jours de repos en plus de mes RTT ?',
+      answer:
+        "Dans la branche Syntec, chaque salarié peut demander jusqu'à 12 jours de repos complémentaires. Ce ne sont pas des jours offerts : vous récupérez le temps correspondant selon les modalités fixées par l'entreprise, et ces heures récupérées ne sont pas des heures supplémentaires. L'employeur répond par écrit, par un accord ou un refus motivé.",
+      refs: ['syntec-c2-a5'],
+    },
+  ],
   articles: {
     'L3121-41':
       "Lorsqu'est mis en place un dispositif d'aménagement du temps de travail sur une période de référence supérieure à la semaine, les heures supplémentaires sont décomptées à l'issue de cette période de référence.\n\nCette période de référence ne peut dépasser trois ans en cas d'accord collectif et neuf semaines en cas de décision unilatérale de l'employeur.\n\nSi la période de référence est annuelle, constituent des heures supplémentaires les heures effectuées au delà de 1 607 heures.\n\nSi la période de référence est inférieure ou supérieure à un an, constituent des heures supplémentaires les heures effectuées au delà d'une durée hebdomadaire moyenne de trente-cinq heures calculée sur la période de référence.",

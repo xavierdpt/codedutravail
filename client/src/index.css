@@ -793,3 +793,71 @@ a:hover {
   letter-spacing: 0.06em;
   color: var(--muted);
 }
+
+/* ---------- Onglets du module ---------- */
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.tabs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 0.55rem 0.9rem 0.65rem;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.tabs a:hover {
+  color: var(--text);
+  border-bottom-color: var(--border);
+}
+
+.tabs a.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.tab-count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.2rem 0.45rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ---------- Questions fréquentes ---------- */
+.faq-intro {
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+}
+
+.faq-item h2 {
+  font-size: 1.1rem;
+  margin: 0 0 0.6rem;
+}
+
+.faq-item p {
+  margin: 0 0 0.6rem;
+}
+
+.faq-item .badge {
+  margin-bottom: 0.5rem;
+}
+
+.faq-difference {
+  border-left: 4px solid var(--diff);
+}
+
+.faq-contradiction {
+  border-left: 4px solid var(--contra);
+}

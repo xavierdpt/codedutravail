@@ -114,6 +114,61 @@ export default {
       ],
     },
   ],
+  faq: [
+    {
+      question: 'À partir de quand une heure devient-elle supplémentaire ?',
+      answer:
+        "Toute heure faite au-delà de 35 heures dans la semaine est une heure supplémentaire. Elles se comptent semaine par semaine, du lundi 0 h au dimanche 24 h sauf accord contraire : une semaine courte ne compense pas une semaine longue.\nC'est différent quand un accord répartit le temps de travail sur plus d'une semaine, par exemple sur l'année. Les heures supplémentaires se comptent alors à la fin de la période : sur un an, ce sont les heures au-delà de 1 607 heures. La convention Syntec, elle, fixe l'horaire annuel à 1 610 heures (voir le module RTT, où cette contradiction est détaillée).",
+      refs: ['L3121-28', 'L3121-29', 'L3121-35', 'L3121-41', 'syntec-t6-6-2'],
+    },
+    {
+      question: 'Comment sont-elles majorées ?',
+      answer:
+        "Un accord d'entreprise ou, à défaut, de branche fixe le taux, qui ne peut pas être inférieur à 10 %. Sans accord, les 8 premières heures supplémentaires de la semaine, de la 36e à la 43e heure, sont majorées de 25 %, et les suivantes de 50 %.\nExemple : sur une semaine de 45 heures, 8 heures sont majorées de 25 % et 2 heures de 50 %.\nLa convention Syntec renvoie aux majorations de la loi et ne fixe pas d'autre taux.",
+      refs: ['L3121-33', 'L3121-36', 'syntec-t6-6-2'],
+    },
+    {
+      question: "Les heures que mon manager ne m'a pas demandées comptent-elles ?",
+      answer:
+        "Le Code compte comme supplémentaire toute heure faite au-delà de la durée légale. La convention Syntec précise lesquelles : celles faites à la demande de l'employeur, avec son accord même implicite, ou dont il est établi qu'elles étaient rendues nécessaires par les tâches confiées au salarié.\nEn cas de désaccord sur le nombre d'heures, l'employeur doit fournir au juge les éléments qui justifient les horaires réalisés. La convention Syntec impose un relevé du temps de travail qui fait apparaître les dépassements d'horaire demandés par la hiérarchie.",
+      refs: ['L3121-28', 'syntec-t6-6-2', 'L3171-4', 'syntec-c7'],
+    },
+    {
+      kind: 'difference',
+      question: "Puis-je être payé en repos plutôt qu'en argent ?",
+      answer:
+        "Oui, si c'est mis en place dans l'entreprise. Le paiement des heures et de leurs majorations peut être remplacé, en tout ou partie, par un repos équivalent, appelé repos compensateur de remplacement. Ces heures ne s'imputent alors pas sur le contingent annuel.\nCode du travail : c'est prévu par accord. Dans une entreprise sans délégué syndical, l'employeur peut le décider seul si le CSE, s'il existe, ne s'y oppose pas.\nConvention Syntec : il faut un accord d'entreprise. Sans organisation syndicale, le CSE est consulté et l'employeur doit obtenir l'accord des salariés concernés.",
+      refs: ['L3121-33', 'L3121-37', 'L3121-30', 'syntec-c4-a1'],
+    },
+    {
+      kind: 'contradiction',
+      question: "Y a-t-il un nombre maximal d'heures supplémentaires par an ?",
+      answer:
+        "Le contingent annuel n'est pas une interdiction. Au-delà, les heures supplémentaires restent possibles après avis du CSE, mais elles donnent droit, en plus de la majoration, à une contrepartie obligatoire en repos : 50 % des heures au-delà du contingent dans une entreprise de 20 salariés au plus, 100 % au-delà de 20 salariés. Les durées maximales de travail, 48 heures sur une semaine et 44 heures en moyenne sur 12 semaines, restent les vraies limites.\nLe montant du contingent varie selon le texte. Code : 220 heures par salarié à défaut d'accord. Convention Syntec, article 6.2 : 130 heures pour les ETAM, et le contingent du Code pour les cadres. Accord Syntec de 1999, en cas d'annualisation : 90 heures, ou 130 heures par accord d'entreprise, sans distinguer ETAM et cadres. L'article 6.2 se dit « complété » par l'accord de 1999, sans dire lequel prévaut.",
+      refs: ['L3121-30', 'L3121-33', 'L3121-38', 'L3121-20', 'L3121-22', 'D3121-24', 'syntec-t6-6-2', 'syntec-c4-a2'],
+    },
+    {
+      kind: 'difference',
+      question: "Je suis en forfait jours : ai-je droit à des heures supplémentaires ?",
+      answer:
+        "Non. Le salarié en forfait jours n'est pas soumis à la durée légale de 35 heures, il n'a donc pas d'heures supplémentaires. Il peut en revanche, en accord avec l'employeur, renoncer à des jours de repos contre une majoration de salaire.\nCode du travail : majoration d'au moins 10 %, par avenant écrit valable pour l'année en cours, et 235 jours travaillés au plus si l'accord collectif ne dit rien.\nConvention Syntec : majoration d'au moins 20 % jusqu'à 222 jours travaillés, et d'au moins 35 % au-delà, sans dépasser 230 jours.",
+      refs: ['L3121-62', 'L3121-59', 'L3121-66', 'syntec-c2-a4-6'],
+    },
+    {
+      kind: 'contradiction',
+      question: "Je suis à temps partiel : comment sont payées les heures au-delà de mon contrat ?",
+      answer:
+        "Ce sont des heures complémentaires, pas des heures supplémentaires. Sans accord, elles sont limitées au dixième de la durée prévue au contrat. Un accord d'entreprise ou un accord de branche étendu peut aller jusqu'au tiers.\nElles sont majorées de 10 % dans la limite du dixième, et de 25 % entre le dixième et le tiers, sauf si un accord de branche étendu fixe un autre taux, d'au moins 10 %.\nL'accord Syntec de 1999 prévoit jusqu'à 33 % d'heures complémentaires, mais cet alinéa a été exclu de l'extension, alors que le Code exige un accord de branche étendu pour dépasser le dixième. Sans accord d'entreprise, c'est donc la limite du dixième qui s'applique selon le Code.",
+      refs: ['L3123-28', 'L3123-20', 'L3123-29', 'L3123-21', 'syntec-c9'],
+    },
+    {
+      kind: 'difference',
+      question: 'Un dimanche ou un jour férié travaillé en heures supplémentaires : les majorations se cumulent-elles ?',
+      answer:
+        "Code du travail : il ne prévoit d'indemnité supplémentaire que pour le 1er mai travaillé, égale au salaire de la journée.\nConvention Syntec : oui, la majoration du dimanche ou du jour férié, de 100 % pour un travail exceptionnel et de 25 % pour un travail habituel, s'applique « indépendamment des majorations résultant des heures supplémentaires ».",
+      refs: ['L3133-6', 'syntec-t6-6-3'],
+    },
+  ],
   articles: {
     'L3121-27':
       'La durée légale de travail effectif des salariés à temps complet est fixée à trente-cinq heures par semaine.',
@@ -148,5 +203,21 @@ export default {
       "A défaut d'accord prévu au I de l'article L. 3121-33, le contingent annuel d'heures supplémentaires est fixé à deux cent vingt heures par salarié.\n\nLe premier alinéa ne s'applique pas aux salariés mentionnés à l'article L. 3121-56 qui ont conclu une convention de forfait en heures sur l'année.",
     'L3133-6':
       "Dans les établissements et services qui, en raison de la nature de leur activité, ne peuvent interrompre le travail, les salariés occupés le 1er mai ont droit, en plus du salaire correspondant au travail accompli, à une indemnité égale au montant de ce salaire. Cette indemnité est à la charge de l'employeur.",
+    'L3121-20':
+      'Au cours d\'une même semaine, la durée maximale hebdomadaire de travail est de quarante-huit heures.',
+    'L3121-22':
+      'La durée hebdomadaire de travail calculée sur une période quelconque de douze semaines consécutives ne peut dépasser quarante-quatre heures, sauf dans les cas prévus aux articles L. 3121-23 à L. 3121-25.',
+    'L3123-20':
+      "Une convention ou un accord d'entreprise ou d'établissement ou, à défaut, une convention ou un accord de branche étendu peut porter la limite dans laquelle peuvent être accomplies des heures complémentaires jusqu'au tiers de la durée hebdomadaire ou mensuelle de travail prévue dans le contrat du salarié à temps partiel et calculée, le cas échéant, sur la période prévue par un accord collectif conclu sur le fondement de l'article L. 3121-44.",
+    'L3123-28':
+      "A défaut d'accord prévu à l'article L. 3123-20, le nombre d'heures complémentaires accomplies par un salarié à temps partiel au cours d'une même semaine ou d'un même mois ou de la période prévue par un accord collectif conclu sur le fondement de l'article L. 3121-44 ne peut être supérieur au dixième de la durée hebdomadaire ou mensuelle de travail prévue dans son contrat et calculée, le cas échéant, sur la période prévue par un accord collectif conclu sur le fondement du même article L. 3121-44.",
+    'L3171-4':
+      "En cas de litige relatif à l'existence ou au nombre d'heures de travail accomplies, l'employeur fournit au juge les éléments de nature à justifier les horaires effectivement réalisés par le salarié.\n\nAu vu de ces éléments et de ceux fournis par le salarié à l'appui de sa demande, le juge forme sa conviction après avoir ordonné, en cas de besoin, toutes les mesures d'instruction qu'il estime utiles.\n\nSi le décompte des heures de travail accomplies par chaque salarié est assuré par un système d'enregistrement automatique, celui-ci doit être fiable et infalsifiable.",
+    'L3121-41':
+      "Lorsqu'est mis en place un dispositif d'aménagement du temps de travail sur une période de référence supérieure à la semaine, les heures supplémentaires sont décomptées à l'issue de cette période de référence.\n\nCette période de référence ne peut dépasser trois ans en cas d'accord collectif et neuf semaines en cas de décision unilatérale de l'employeur.\n\nSi la période de référence est annuelle, constituent des heures supplémentaires les heures effectuées au delà de 1 607 heures.\n\nSi la période de référence est inférieure ou supérieure à un an, constituent des heures supplémentaires les heures effectuées au delà d'une durée hebdomadaire moyenne de trente-cinq heures calculée sur la période de référence.",
+    'L3123-21':
+      "Une convention ou un accord de branche étendu peut prévoir le taux de majoration de chacune des heures complémentaires accomplies dans la limite fixée à l'article L. 3123-20. Ce taux ne peut être inférieur à 10 %.",
+    'L3123-29':
+      "A défaut de stipulation conventionnelle prévues à l'article L. 3123-21, le taux de majoration des heures complémentaires est de 10 % pour chacune des heures complémentaires accomplies dans la limite du dixième des heures prévues au contrat de travail et de 25 % pour chacune des heures accomplies entre le dixième et le tiers des heures prévues au contrat de travail.",
   },
 };

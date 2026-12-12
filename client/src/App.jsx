@@ -2,15 +2,17 @@ import { useEffect, useState } from 'react';
 import ModuleView from './ModuleView.jsx';
 import { modulesUrl } from './api.js';
 
-// Navigation simple par hash (#/module-id), sans dépendance de routage.
-function currentModuleId() {
-  return window.location.hash.replace(/^#\/?/, '') || null;
+// Navigation simple par hash, sans dépendance de routage :
+// #/module-id pour la fiche, #/module-id/faq pour l'onglet des questions fréquentes.
+function currentRoute() {
+  const [id, tab] = window.location.hash.replace(/^#\/?/, '').split('/');
+  return { moduleId: id || null, tab: tab === 'faq' ? 'faq' : 'fiche' };
 }
 
 export default function App() {
   const [modules, setModules] = useState(null);
   const [error, setError] = useState(null);
-  const [moduleId, setModuleId] = useState(currentModuleId);
+  const [{ moduleId, tab }, setRoute] = useState(currentRoute);
 
   useEffect(() => {
     fetch(modulesUrl)
@@ -24,7 +26,7 @@ export default function App() {
 
   useEffect(() => {
     const onHashChange = () => {
-      setModuleId(currentModuleId());
+      setRoute(currentRoute());
       window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', onHashChange);
@@ -73,7 +75,7 @@ export default function App() {
         </aside>
         {error && <p className="error">{error}</p>}
         {!error && !modules && <p className="loading">Chargement…</p>}
-        {modules && moduleId && <ModuleView key={moduleId} id={moduleId} />}
+        {modules && moduleId && <ModuleView key={moduleId} id={moduleId} tab={tab} />}
         {modules && !moduleId && (
           <div className="home">
             <section className="hero">

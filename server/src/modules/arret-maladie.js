@@ -93,6 +93,66 @@ export default {
       ],
     },
   ],
+  faq: [
+    {
+      kind: 'difference',
+      question: "Combien de jours de carence en cas d'arrêt maladie ?",
+      answer:
+        "Il s'agit ici du complément de salaire versé par l'employeur ; la carence des indemnités journalières de la Sécurité sociale relève du Code de la sécurité sociale.\nCode du travail : 7 jours de carence pour une maladie ou un accident non professionnel, et pour un accident de trajet. Aucune carence pour un accident du travail ou une maladie professionnelle. Le délai s'applique à chaque arrêt.\nConvention Syntec : l'allocation maladie est due dès le premier jour d'absence constatée par certificat médical, sans carence.",
+      refs: ['D1226-3', 'syntec-t9-9-2'],
+    },
+    {
+      kind: 'difference',
+      question: 'Combien vais-je toucher pendant mon arrêt ?',
+      answer:
+        "Code du travail : 90 % de la rémunération brute pendant 30 jours, puis deux tiers pendant 30 jours. Chaque durée augmente de 10 jours par tranche entière de 5 ans d'ancienneté au-delà de la première année, sans dépasser 90 jours.\nConvention Syntec : pour les ETAM entre 1 et 5 ans d'ancienneté, 100 % du salaire brut pendant 30 jours puis 80 % pendant 60 jours ; au-delà de 5 ans, 100 % pendant 60 jours puis 80 % pendant 30 jours. Pour les ingénieurs et cadres, 100 % pendant 90 jours dès un an d'ancienneté. Le total ne peut pas dépasser le salaire net que le salarié aurait perçu en travaillant, primes et gratifications non comprises.\nLe Code déduit les indemnités journalières de la Sécurité sociale et la part des prestations de prévoyance financée par l'employeur. La convention Syntec parle de compléter les indemnités journalières et les prestations de prévoyance.",
+      refs: ['D1226-1', 'D1226-2', 'D1226-5', 'syntec-t9-9-2'],
+    },
+    {
+      kind: 'difference',
+      question: "Faut-il de l'ancienneté pour être indemnisé par l'employeur ?",
+      answer:
+        "Code du travail : un an d'ancienneté, apprécié au premier jour de l'absence, quelle que soit la cause de l'arrêt.\nConvention Syntec : pour un accident du travail ou une maladie professionnelle, le droit est acquis dès le premier jour de présence dans l'entreprise. Pour les autres arrêts, il faut un an d'ancienneté. Si le salarié atteint une nouvelle tranche d'ancienneté pendant son arrêt, il reçoit l'allocation correspondante pour les jours restants.",
+      refs: ['L1226-1', 'D1226-8', 'syntec-t9-9-2'],
+    },
+    {
+      kind: 'difference',
+      question: 'Dans quel délai dois-je prévenir mon employeur ?',
+      answer:
+        "Code du travail : pour avoir droit au complément de salaire, le salarié doit justifier son arrêt dans les 48 heures.\nConvention Syntec : il doit avertir son employeur du motif et de la durée probable de son absence dès que possible, et au plus tard dans les 24 heures, puis envoyer un certificat médical dans les 48 heures suivant le premier jour d'arrêt.",
+      refs: ['L1226-1', 'syntec-t9-9-1'],
+    },
+    {
+      question: 'Mon employeur peut-il faire contrôler mon arrêt ?',
+      answer:
+        "Oui. Le Code prévoit une contre-visite, dont un décret fixe les conditions. La convention Syntec précise que l'employeur qui verse un complément aux indemnités journalières peut faire effectuer une contre-visite par un médecin de son choix.\nEn Moselle, dans le Bas-Rhin et le Haut-Rhin, le Code prévoit un maintien de salaire propre à ces départements. L'employeur peut l'interrompre si la contre-visite conclut que l'arrêt n'est pas justifié, ou si le contrôle est impossible du fait du salarié.",
+      refs: ['L1226-1', 'syntec-t9-9-1', 'L1226-23'],
+    },
+    {
+      question: "J'ai eu plusieurs arrêts dans l'année : comment sont-ils comptés ?",
+      answer:
+        "Code du travail : les durées d'indemnisation s'apprécient sur 12 mois. Les jours déjà indemnisés lors des arrêts des 12 mois précédents sont déduits, et la carence de 7 jours s'applique à chaque nouvel arrêt non professionnel.\nConvention Syntec : le complément est garanti pour 90 jours d'absence au plus, consécutifs ou non, sur 12 mois consécutifs. Au-delà de 90 jours consécutifs d'absence, le relais est assuré par l'accord de branche sur la prévoyance du 27 mars 1997.",
+      refs: ['D1226-4', 'D1226-3', 'syntec-t9-9-2'],
+    },
+    {
+      question: "Mon arrêt maladie compte-t-il dans mon ancienneté ?",
+      answer:
+        "Selon la convention Syntec, oui pour les arrêts maladie ou accident de moins de 6 mois ininterrompus, quelle que soit l'ancienneté du salarié. Le congé maternité ou d'adoption compte aussi.",
+      refs: ['syntec-t3-3-7'],
+    },
+    {
+      question: 'Et pendant un congé maternité ou paternité ?',
+      answer:
+        "Ces congés ne relèvent pas du complément de salaire maladie prévu par le Code. La convention Syntec prévoit son propre maintien de salaire, sous condition d'un an d'ancienneté, ou dès que cette ancienneté est atteinte pendant le congé.\nMaternité : maintien intégral du salaire mensuel pendant le congé légal, sous déduction des indemnités de la Sécurité sociale et de la prévoyance.\nPaternité et accueil de l'enfant : complément jusqu'à 100 % du salaire de base, hors primes, dans la limite du plafond journalier de la Sécurité sociale, et sans dépasser le salaire net journalier.",
+      refs: ['L1226-1', 'syntec-t9-parentalite'],
+    },
+    {
+      question: 'Est-ce que je continue à acquérir des congés payés pendant mon arrêt ?',
+      answer:
+        "Oui. Un arrêt maladie non professionnel donne 2 jours ouvrables de congés par mois, dans la limite de 24 jours par période de référence. Un arrêt pour accident du travail ou maladie professionnelle compte comme du travail effectif. Le module « Les jours de congés » détaille ce que prévoit la convention Syntec, qui ne dit pas la même chose.",
+      refs: ['L3141-5', 'L3141-5-1'],
+    },
+  ],
   articles: {
     'L1226-1':
       "Tout salarié ayant une année d'ancienneté dans l'entreprise bénéficie, en cas d'absence au travail justifiée par l'incapacité résultant de maladie ou d'accident constaté par certificat médical et contre-visite s'il y a lieu, d'une indemnité complémentaire à l'allocation journalière prévue à l'article L. 321-1 du code de la sécurité sociale, à condition :\n1° D'avoir justifié dans les quarante-huit heures de cette incapacité, sauf si le salarié fait partie des personnes mentionnées à l'article L. 169-1 du même code ;\n2° D'être pris en charge par la sécurité sociale ;\n3° D'être soigné sur le territoire français ou dans l'un des autres Etats membres de la Communauté européenne ou dans l'un des autres Etats partie à l'accord sur l'Espace économique européen.\n\nCes dispositions ne s'appliquent pas aux salariés travaillant à domicile, aux salariés saisonniers, aux salariés intermittents et aux salariés temporaires.\n\nCes dispositions ne s'appliquent pas en cas de fraude avérée du salarié afin d'obtenir le versement des indemnités journalières mentionnées à l'article L. 321-1 dudit code ou au 2° de l'article L. 431-1 du même code dont l'employeur a été informé en application du VI de l'article L. 114-9 du même code.\n\nUn décret en Conseil d'Etat détermine les formes et conditions de la contre-visite mentionnée au premier alinéa du présent article.\n\nLe taux, les délais et les modalités de calcul de l'indemnité complémentaire sont déterminés par voie réglementaire.",
@@ -118,5 +178,7 @@ export default {
       "Par dérogation au premier alinéa de l'article L. 3141-3, la durée du congé auquel le salarié a droit au titre des périodes mentionnées au 7° de l'article L. 3141-5 est de deux jours ouvrables par mois, dans la limite d'une attribution, à ce titre, de vingt-quatre jours ouvrables par période de référence mentionnée à l'article L. 3141-10.",
     'L3141-19-1':
       "Lorsqu'un salarié est dans l'impossibilité, pour cause de maladie ou d'accident, de prendre au cours de la période de prise de congés tout ou partie des congés qu'il a acquis, il bénéficie d'une période de report de quinze mois afin de pouvoir les utiliser.\n\nCette période débute à la date à laquelle le salarié reçoit, après sa reprise du travail, les informations prévues à l'article L. 3141-19-3.",
+    'L1226-23':
+      "Le salarié dont le contrat de travail est suspendu pour une cause personnelle indépendante de sa volonté et pour une durée relativement sans importance a droit au maintien de son salaire.\n\nToutefois, pendant la suspension du contrat, les indemnités versées par un régime d'assurances sociales obligatoire sont déduites du montant de la rémunération due par l'employeur.\n\nEn contrepartie du maintien du salaire versé au salarié en congé de maladie, l'employeur peut faire procéder à une contre-visite médicale dans les conditions prévues à l'avant-dernier alinéa de l'article L. 1226-1.\n\nLorsque la contre-visite médicale conclut à l'absence de justification de l'arrêt de travail ou lorsqu'il est impossible de procéder au contrôle pour un motif imputable au salarié, l'employeur peut interrompre le maintien du salaire.",
   },
 };
