@@ -186,6 +186,10 @@ export default {
           refs: ['D1226-1', 'D1226-2', 'syntec-t9-9-2'],
         },
         {
+          text: "Pour un accident du travail ou une maladie professionnelle survenu avant un an d'ancienneté, la convention ouvre le droit dès le premier jour de présence, mais ses barèmes ne visent que les salariés de plus d'un an. La situation applique alors le barème de la première tranche : 30 jours à 100 % puis 60 jours à 80 % pour un ETAM, 90 jours à 100 % pour un cadre.",
+          refs: ['syntec-t9-9-2'],
+        },
+        {
           text: "La convention ne dit pas si, pour un salarié qui atteint son ancienneté pendant l'arrêt, les 30, 60 ou 90 jours se comptent depuis le début de l'arrêt ou depuis la date anniversaire. La situation les compte depuis le premier jour de l'arrêt.",
           refs: ['syntec-t9-9-2'],
         },

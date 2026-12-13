@@ -3,10 +3,12 @@ import ModuleView from './ModuleView.jsx';
 import { modulesUrl } from './api.js';
 
 // Navigation simple par hash, sans dépendance de routage :
-// #/module-id pour la fiche, #/module-id/faq pour l'onglet des questions fréquentes.
+// #/module-id pour la fiche, #/module-id/faq pour les questions fréquentes, #/module-id/situations pour les situations.
+const TABS = ['faq', 'situations'];
+
 function currentRoute() {
   const [id, tab] = window.location.hash.replace(/^#\/?/, '').split('/');
-  return { moduleId: id || null, tab: tab === 'faq' ? 'faq' : 'fiche' };
+  return { moduleId: id || null, tab: TABS.includes(tab) ? tab : 'fiche' };
 }
 
 export default function App() {

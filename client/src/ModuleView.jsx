@@ -3,6 +3,7 @@ import HeuresSupCalculator from './calculators/HeuresSupCalculator.jsx';
 import RttCalculator from './calculators/RttCalculator.jsx';
 import CongesCalculator from './calculators/CongesCalculator.jsx';
 import ArretMaladieCalculator from './calculators/ArretMaladieCalculator.jsx';
+import situationComponents from './situations/index.js';
 import { moduleUrl } from './api.js';
 
 const calculators = {
@@ -140,6 +141,7 @@ function Tabs({ mod, tab }) {
   const tabs = [
     { id: 'fiche', title: 'Fiche', href: `#/${mod.id}` },
     { id: 'faq', title: 'Questions fréquentes', count: mod.faq?.length, href: `#/${mod.id}/faq` },
+    { id: 'situations', title: 'Situations', count: mod.situations?.length, href: `#/${mod.id}/situations` },
   ];
   return (
     <nav className="tabs" aria-label="Onglets du module">
@@ -173,6 +175,39 @@ function Faq({ mod, labelOf }) {
   );
 }
 
+// Situations fréquentes : chacune a son propre composant interactif, puis les règles qui s'y appliquent.
+function Situations({ mod, labelOf }) {
+  if (!mod.situations?.length) return <p className="loading">Aucune situation pour ce module.</p>;
+  return (
+    <>
+      <p className="faq-intro">
+        Des cas fréquents, à faire varier : réglez les paramètres de chaque situation, faites avancer le temps quand c'est
+        possible, et lisez sous chacune les règles qui s'appliquent, avec leurs différences et contradictions.
+      </p>
+      {mod.situations.map((situation) => {
+        const Component = situationComponents[situation.component];
+        return (
+          <section key={situation.id} id={`situation-${situation.id}`} className="module-section situation">
+            <h2>{situation.title}</h2>
+            <p className="situation-summary">{situation.summary}</p>
+            {Component ? <Component /> : <p className="error">Situation indisponible.</p>}
+            <h3>Ce que disent les textes</h3>
+            <ul className="points">
+              {situation.points.map((p) => (
+                <li key={p.text} className={p.kind ? `point point-${p.kind}` : 'point'}>
+                  {p.kind && <KindBadge kind={p.kind} />}
+                  <p>{p.text}</p>
+                  <Refs refs={p.refs} labelOf={labelOf} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+    </>
+  );
+}
+
 export default function ModuleView({ id, tab = 'fiche' }) {
   const [mod, setMod] = useState(null);
   const [error, setError] = useState(null);
@@ -200,13 +235,19 @@ export default function ModuleView({ id, tab = 'fiche' }) {
   const count = (kind) => flagged.filter(({ point }) => point.kind === kind).length;
 
   const faq = mod.faq ?? [];
+  const situations = mod.situations ?? [];
   const toc =
     tab === 'faq'
       ? [
           ...faq.map((item, i) => ({ id: `faq-${i}`, title: item.question })),
           { id: 'textes', title: 'Textes de référence' },
         ]
-      : [
+      : tab === 'situations'
+        ? [
+            ...situations.map((s) => ({ id: `situation-${s.id}`, title: s.title })),
+            { id: 'textes', title: 'Textes de référence' },
+          ]
+        : [
           ...(flagged.length ? [{ id: 'flagged', title: 'Différences et contradictions' }] : []),
           ...mod.sections.map((section, si) => ({ id: `sec-${si}`, title: section.title })),
           ...(Calculator ? [{ id: 'calculator', title: 'Calculateur' }] : []),
@@ -215,7 +256,9 @@ export default function ModuleView({ id, tab = 'fiche' }) {
   const cited =
     tab === 'faq'
       ? faq.flatMap((item) => item.refs)
-      : mod.sections.flatMap((section) => [
+      : tab === 'situations'
+        ? situations.flatMap((s) => s.points.flatMap((p) => p.refs))
+        : mod.sections.flatMap((section) => [
           ...(section.facts ?? []).map((f) => f.ref),
           ...section.points.flatMap((p) => p.refs),
         ]);
@@ -233,6 +276,8 @@ export default function ModuleView({ id, tab = 'fiche' }) {
 
         {tab === 'faq' ? (
           <Faq mod={mod} labelOf={labelOf} />
+        ) : tab === 'situations' ? (
+          <Situations mod={mod} labelOf={labelOf} />
         ) : (
           <>
             {flagged.length > 0 && (
